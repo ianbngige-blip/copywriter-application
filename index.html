@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Copywriter Application — Tandem Marketing Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1a1a;
+    --mid:       #4a4a4a;
+    --muted:     #8a8a8a;
+    --rule:      #e0ddd8;
+    --cream:     #faf8f5;
+    --white:     #ffffff;
+    --accent:    #c8602a;
+    --accent-lt: #f0e6df;
+    --serif:     'Playfair Display', Georgia, serif;
+    --sans:      'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+  }
+  nav .logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: .04em;
+    color: var(--ink);
+  }
+  nav ul {
+    list-style: none;
+    display: flex; gap: 32px;
+  }
+  nav ul a {
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 100px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent);
+  }
+  .hero-label {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+    max-width: 720px;
+    margin-bottom: 24px;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: #b0a89e;
+    max-width: 540px;
+    font-weight: 300;
+  }
+  .hero-meta {
+    margin-top: 48px;
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #888;
+  }
+  .hero-meta strong { color: var(--white); display: block; font-size: .95rem; font-weight: 400; margin-top: 4px; letter-spacing: 0; text-transform: none; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 48px;
+  }
+  .section + .section { border-top: 1px solid var(--rule); }
+
+  .section-label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  /* ── COVER LETTER ── */
+  .cover-letter p {
+    max-width: 680px;
+    color: var(--mid);
+    margin-bottom: 16px;
+    font-size: .97rem;
+  }
+  .cover-letter .sig {
+    margin-top: 32px;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  /* ── BIO ── */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .bio-text { color: var(--mid); font-size: .97rem; }
+  .bio-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-box {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .stat-box .num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-box .lbl {
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: 4px;
+  }
+
+  /* ── SCRIPTS ── */
+  .scripts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .script-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    transition: box-shadow .2s;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .script-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+  .script-num {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .script-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .script-excerpt {
+    font-size: .85rem;
+    color: var(--muted);
+    flex-grow: 1;
+    font-style: italic;
+  }
+  .placeholder-note {
+    font-size: .75rem;
+    color: #080400;
+    border-top: 1px dashed var(--rule);
+    margin-top: 16px;
+    padding-top: 12px;
+    letter-spacing: .04em;
+  }
+
+  /* ── THUMBNAILS ── */
+  .thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Makes images stack to 1 column on phones so they stay readable */
+@media (max-width: 680px) {
+  .thumbs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ensures your images fill the box perfectly without stretching */
+.thumb-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #e8e4de;
+  overflow: hidden; /* Hides any overflow from the image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops the image nicely to fit the box */
+  display: block;
+}
+  .thumb-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--white);
+  }
+  .thumb-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #e8e4de;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .thumb-caption {
+    padding: 14px 14px 16px;
+  }
+  .thumb-caption .cap-title {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .thumb-caption .cap-cta {
+    font-size: .78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .thumb-caption .cap-note {
+    font-size: .73rem;
+    color: #c0b8b0;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ── POSTERS ── */
+  .posters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Makes posters stack to 1 column on phones so they stay readable */
+@media (max-width: 680px) {
+  .posters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ensures your images fill the box perfectly without stretching */
+.poster-image {
+  width: 100%;
+  aspect-ratio: 3 / 4; /* Keeps the portrait shape */
+  background: #e2ddd6;
+  overflow: hidden; /* Hides any overflow from the image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops the image nicely to fit the box */
+  display: block;
+}
+  .poster-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--white);
+  }
+  .poster-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: #e2ddd6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .poster-label {
+    padding: 12px 14px 14px;
+    font-size: .82rem;
+    color: var(--mid);
+    font-weight: 500;
+  }
+  .poster-label .p-note {
+    font-size: .72rem;
+    color: #c0b8b0;
+    font-style: italic;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* ── LINKS ── */
+  .links-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .link-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 28px 28px 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s, box-shadow .2s;
+    display: block;
+  }
+  .link-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(200,96,42,.1); }
+  .link-card .lc-type {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .link-card .lc-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .link-card .lc-url {
+    font-size: .82rem;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .link-card .lc-arrow {
+    margin-top: 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .04em;
+  }
+  .link-placeholder {
+    font-size: .8rem;
+    color: #c0b8b0;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #666;
+    text-align: center;
+    padding: 32px 48px;
+    font-size: .8rem;
+    letter-spacing: .04em;
+  }
+  footer strong { color: #aaa; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 0 20px; }
+    nav ul { display: none; }
+    .hero { padding: 64px 24px 56px; }
+    .section { padding: 56px 24px; }
+    .bio-grid { grid-template-columns: 1fr; }
+    .links-row { grid-template-columns: 1fr; }
+    .hero-meta { gap: 24px; }
+  }
+
+  @media print {
+    nav { display: none; }
+    .hero::after { display: none; }
+
+  }
+/* Makes the metrics box clickable while matching other boxes */
+.stat-link {
+  text-decoration: none;      /* Removes underline */
+  color: inherit;             /* Keeps text color normal */
+  display: block;             /* Makes the whole box clickable */
+  cursor: pointer;            /* Changes cursor to hand */
+}
+
+.stat-link .stat-box {
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;         /* Keeps text centered like others */
+}
+
+.stat-link .stat-box:hover {
+  transform: translateY(-4px);           /* Lifts up slightly */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Subtle shadow */
+}
+
+.full-width {
+  grid-column: 1 / -1;        /* Spans across both columns */
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Portfolio · Tandem Marketing Group</span>
+  <ul>
+    <li><a href="#cover">Cover Letter</a></li>
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#scripts">Scripts</a></li>
+    <li><a href="#thumbnails">Thumbnails</a></li>
+    <li><a href="#posters">Posters</a></li>
+    <li><a href="#links">Links</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">Copywriter Application</p>
+  <h1><span style="white-space: nowrap;">Words that move people.</span><br/>Work that transforms.</h1>
+  <p class="hero-sub">A portfolio of scripts, thumbnails, posters, and digital work — built across media, audiences, and formats.</p>
+  <div class="hero-meta">
+    <div><span>Applying To</span><strong>Tandem Marketing Group</strong></div>
+    <div><span>Role</span><strong>Copywriter</strong></div>
+    <div><span>Experience</span><strong>Content Manager · Sales · Media</strong></div>
+    <div><span>Output</span><strong>150+ YouTube Videos</strong></div>
+  </div>
+</section>
+
+<!-- COVER LETTER -->
+<section class="section" id="cover">
+  <p class="section-label">Section 01</p>
+  <h2 class="section-title">Cover Letter</h2>
+  <div class="cover-letter">
+    <p>Dear Hiring Team at Tandem Marketing Group,</p>
+    <p>
+      I am writing to express my interest in the Copywriter position at Tandem Marketing Group. 
+      With hands-on experience managing a podcast studio, producing over 150 YouTube videos, 
+      writing scripts, building a brand from the ground up, and driving sales — I bring both 
+      the creative instinct and the commercial awareness that effective copy demands.
+    </p>
+    <p>
+      As Content Manager at my own podcast studio, I have worn every hat: I write the scripts, 
+      caption the thumbnails, manage social media, handle videography and editing, and built the 
+      studio's website from scratch. This full-stack ownership of content has sharpened my ability 
+      to write with purpose — every word earns its place because I see how audiences respond to it 
+      in real time, week after week since 2024.
+    </p>
+    <p>
+      My time in sales at Slumberland Kenya taught me something equally valuable: copy that does 
+      not convert is just decoration. I understand that writing for a marketing agency means writing 
+      for results — not just for applause. I bring that discipline to every brief.
+    </p>
+    <p>
+      Beyond the studio, I have produced visual communication work for a church media team — 
+      posters, fliers, and thumbnails — which required me to write concisely and compellingly 
+      for diverse audiences with specific needs and tight attention windows.
+    </p>
+    <p>
+      I am confident I can contribute meaningfully to Tandem's clients from day one. 
+      The samples in this portfolio represent the range and consistency of my work. 
+      I would welcome the opportunity to discuss how I can add value to your team.
+    </p>
+    <p>Warm regards,</p>
+    <p class="sig">IAN BARAKA</p>
+    <p style="font-size:.85rem; color:var(--muted); margin-top:4px;">0794842485 · ianbngige@gmail.com</p>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="section" id="bio">
+  <p class="section-label">Section 02</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="bio-grid">
+    <div class="bio-text">
+      <p style="margin-bottom:14px;">
+        I am a content creator, copywriter, and media producer based in Nairobi. 
+        Since 2024 I have run a podcast studio end-to-end — scripting, shooting, editing, 
+        and publishing on a weekly schedule — building a library of 150+ videos while 
+        growing and managing the brand's social media presence.
+      </p>
+      <p style="margin-bottom:14px;">
+        My writing spans formats: long-form scripts, punchy thumbnail copy, 
+        call-to-action captions, event fliers, and web copy. I earned an A in 
+        English at high school, and I write every day — for screen, for print, 
+        and for the scroll.
+      </p>
+      <p>
+        Outside the studio I support a church media team, where every word 
+        has to land clearly for a broad, multi-generational audience. 
+        Previously I worked in direct sales at Slumberland Kenya, 
+        where I learned to listen before I write.
+      </p>
+    </div>
+   <div class="bio-stats">
+  <div class="stat-box"><div class="num">150+</div><div class="lbl">YouTube Videos</div></div>
+  <div class="stat-box"><div class="num">2024</div><div class="lbl">Studio Founded</div></div>
+  <div class="stat-box"><div class="num">A</div><div class="lbl">English (KCSE)</div></div>
+  <div class="stat-box"><div class="num">3+</div><div class="lbl">Content Formats</div></div>
+  
+  <!-- NEW: Full-width clickable metrics box (matches styling exactly) -->
+  <a href="metrics.pdf" target="_blank" class="stat-link full-width">
+    <div class="stat-box">
+      <div class="num">📊</div>
+      <div class="lbl">Studio Success Metrics →</div>
+    </div>
+  </a>
+</div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="section" id="scripts">
+  <p class="section-label">Section 03</p>
+  <h2 class="section-title">Scripts</h2>
+  <div class="scripts-grid">
+
+ <a href="script-01.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 01</div>
+      <div class="script-title">LIFE INSURANCE EXPLAINED</div>
+      <div class="script-excerpt">A simple breakdown of life insurance: pay a little now to protect against a major financial loss later.</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+   <a href="script-02.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 02</div>
+      <div class="script-title">PLAY THE PERFECT COURTIER</div>
+      <div class="script-excerpt">A courtier gains influence through subtle persuasion, achieving goals by skillfully aligning with those in power.</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+<a href="script-03.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 03</div>
+      <div class="script-title">PAY ATTENTION TO DETAIL</div>
+      <div class="script-excerpt">Most people are busy talking about themselves. The seducer learns by watching, listening, and remembering</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+  <a href="script-04.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 04</div>
+      <div class="script-title">KEEP THEM GUESSING</div>
+      <div class="script-excerpt">Curiosity keeps audiences engaged.Strong creators build anticipation through previews, hints, and partial reveals.</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+  <a href="script-05.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 05</div>
+      <div class="script-title">THE POWER OF WORDS</div>
+      <div class="script-excerpt">Words have the power to seduce, persuade, and influence. Learn how to use language effectively to captivate your audience.</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+<a href="script-06.pdf" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+  <div class="script-card">
+    <div>
+      <div class="script-num">Script 06</div>
+      <div class="script-title">MASTER INSINUATION</div>
+      <div class="script-excerpt">By planting ideas indirectly, a person can shape perceptions and decisions while avoiding resistance or suspicion.</div>
+    </div>
+    <div class="placeholder-note">📄 Click card to open full PDF</div>
+  </div>
+</a>
+
+  </div>
+</section>
+
+<!-- THUMBNAILS -->
+<section class="section" id="thumbnails">
+  <p class="section-label">Section 04</p>
+  <h2 class="section-title">Thumbnails &amp; Captions</h2>
+  <div class="thumbs-grid">
+
+   <div class="thumb-card">
+  <div class="thumb-image">
+    <img src="thumb-01.jpg" alt="Thumbnail headline text">
+  </div>
+  <div class="thumb-caption">
+    <div class="cap-title">TALK THEM INTO YOUR WORLD</div>
+    <div class="cap-cta">Watch Now</div>
+  </div>
+</div>
+
+   <div class="thumb-card">
+  <div class="thumb-image">
+    <img src="thumb-02.jpg" alt="Thumbnail headline">
+  </div>
+  <div class="thumb-caption">
+    <div class="cap-title">NO TENSION, NO ATTRACTION</div>
+    <div class="cap-cta">Watch Now</div>
+  </div>
+</div>
+
+ <div class="thumb-card">
+  <div class="thumb-image">
+    <img src="thumb-03.jpg" alt="Thumbnail headline">
+  </div>
+  <div class="thumb-caption">
+    <div class="cap-title">WEALTH WITHOUT PROTECTION IS AN ILLUSION</div>
+    <div class="cap-cta">Watch Now</div>
+  </div>
+</div>
+
+ <div class="thumb-card">
+  <div class="thumb-image">
+    <img src="thumb-04.jpg" alt="Thumbnail headline">
+  </div>
+  <div class="thumb-caption">
+    <div class="cap-title">WIN THEM FROM WITHIN</div>
+    <div class="cap-cta">Watch Now</div>
+  </div>
+</div>
+
+ <div class="thumb-card">
+  <div class="thumb-image">
+    <img src="thumb-05.jpg" alt="Thumbnail headline">
+  </div>
+  <div class="thumb-caption">
+    <div class="cap-title">CULTURE, POWER &amp; WHAT SHAPES US</div>
+    <div class="cap-cta">Watch Now</div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- POSTERS -->
+<section class="section" id="posters">
+  <p class="section-label">Section 05</p>
+  <h2 class="section-title">Posters &amp; Print Work</h2>
+  <div class="posters-grid">
+
+   <div class="poster-card">
+  <div class="poster-image">
+    <img src="poster-01.jpg" alt="Poster Title">
+  </div>
+  <div class="poster-label">
+    YOUTH HIKE EVENT
+  </div>
+</div>
+
+    <div class="poster-card">
+      <div class="poster-image">
+        <img src="poster-02.jpg" alt="Poster Title">
+      </div>
+      <div class="poster-label">
+        INSTA POSTER DESIGN
+      </div>
+    </div>
+
+    <div class="poster-card">
+      <div class="poster-image">
+        <img src="poster-03.jpg" alt="Poster Title">
+      </div>
+      <div class="poster-label">
+        YOUTH BIBLE TRIVIA
+      </div>
+    </div>
+
+    <div class="poster-card">
+      <div class="poster-image">
+        <img src="poster-04.jpg" alt="Poster Title">
+      </div>
+      <div class="poster-label">
+        CONGREGATIONAL KESHA
+      </div>
+    </div>
+
+    <div class="poster-card">
+      <div class="poster-image">
+        <img src="poster-05.jpg" alt="Poster Title">
+      </div>
+      <div class="poster-label">
+        GOOD FRIDAY HYMNAL SERVICE
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LINKS -->
+<section class="section" id="links">
+  <p class="section-label">Section 06</p>
+  <h2 class="section-title">Website &amp; Portfolio Links</h2>
+  <div class="links-row">
+
+    <a class="link-card" href="https://btpkenya.org/" target="_blank">
+      <div class="lc-type">Studio Website</div>
+      <div class="lc-title">BTP STUDIOS KENYA</div>
+      <div class="lc-url link-placeholder">https://btpkenya.org/</div>
+      <div class="lc-arrow">Visit Site →</div>
+    </a>
+
+    <a class="link-card" href="https://drive.google.com/drive/folders/15fu7q6zpGSXN_EWmOCg7fqdV0GIl_xk6?usp=drive_link" target="_blank">
+      <div class="lc-type">Photography Portfolio</div>
+      <div class="lc-title">Photo Work</div>
+      <div class="lc-url link-placeholder">https://drive.google.com/drive/folders/15fu7q6zpGSXN_EWmOCg7fqdV0GIl_xk6?usp=drive_link</div>
+      <div class="lc-arrow">View Portfolio →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>IAN BARAKA</strong> · Copywriter Application · Tandem Marketing Group · 2026
+</footer>
+
+</body>
+</html>
